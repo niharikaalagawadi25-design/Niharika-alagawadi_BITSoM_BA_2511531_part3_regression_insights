@@ -1,0 +1,184 @@
+
+# Task 1: Understanding the Dataset
+
+## Dataset Overview
+
+The dataset contains monthly operational and sales performance information for retail stores across multiple regions and store formats.
+
+The objective is to identify which business factors are most strongly associated with monthly sales performance and provide recommendations to improve revenue.
+
+## Dataset Summary
+
+* Total Records: 320
+* Total Variables: 14
+* Time Period: January 2025 to April 2025
+* Unit of Analysis: Store-Month Level Performance
+
+
+
+1. Dependent Variable
+
+### Monthly Sales (`monthly_sales`)
+
+Monthly sales is the primary business outcome that leadership wants to improve.
+This variable will serve as the dependent variable (Y) in the regression analysis.
+
+
+
+2. Potential Independent Variables
+
+The following variables may influence monthly sales and will be evaluated as predictors:
+
+| Variable                   | Type               | Reason                                                      |
+| -------------------------- | ------------------ | ----------------------------------------------------------- |
+| marketing_spend            | Numerical          | Higher marketing may increase customer visits and sales.    |
+| footfall                   | Numerical          | More visitors generally result in higher sales.             |
+| avg_discount_pct           | Numerical          | Discounts influence customer purchasing behaviour.          |
+| staff_count                | Numerical          | Adequate staffing can improve customer service and sales.   |
+| inventory_availability_pct | Numerical          | Better product availability reduces lost sales.             |
+| competitor_distance_km     | Numerical          | Stores farther from competitors may attract more customers. |
+| holiday_flag               | Binary/Categorical | Holidays usually increase shopping activity.                |
+| customer_rating            | Numerical          | Better customer satisfaction may improve repeat purchases.  |
+| region                     | Categorical        | Sales may differ across regions.                            |
+| store_type                 | Categorical        | Different store formats may perform differently.            |
+
+---
+
+3. Numerical Variables
+
+The following variables are numerical and can be used directly in regression analysis:
+
+* marketing_spend
+* footfall
+* avg_discount_pct
+* staff_count
+* inventory_availability_pct
+* competitor_distance_km
+* holiday_flag
+* customer_rating
+* monthly_sales
+* monthly_profit
+
+---
+
+4. Categorical Variables
+The following variables are categorical and require encoding before being used in multiple regression.
+
+Region:
+* East
+* West
+* North
+* South
+
+Store Type:
+* Mall
+* High Street
+* Residential
+* Airport
+
+Dummy variables will be created for these categories during model building.
+
+---
+
+5. Variables Requiring Cleaning or Transformation
+
+## Region
+* Must be converted into dummy variables.
+
+## Store Type
+* Must be converted into dummy variables.
+
+### Month
+* Stored as a date field.
+* Can be used for trend analysis but is not a direct sales driver.
+* May be excluded from the regression model.
+
+### Holiday Flag
+* Verify values contain only 0 and 1.
+
+### Monthly Sales
+* Check for outliers before model fitting.
+
+### Marketing Spend
+* Check for extreme values and potential outliers.
+
+### Customer Rating
+* Check for missing values and ensure ratings fall within expected range.
+
+---
+
+6. Variables Not Useful for Regression
+
+### Store ID (`store_id`)
+Reason:
+* Serves only as a unique identifier.
+* Does not explain variation in sales.
+* Should be excluded from regression modeling.
+
+## Monthly Profit (`monthly_profit`)
+Reason:
+* Highly related to monthly sales.
+* Using profit to predict sales may introduce redundancy and multicollinearity.
+* Better suited for secondary business analysis.
+
+## Month (`month`) – Optional
+Reason:
+* Represents reporting period rather than a business driver.
+* Can be excluded unless seasonality effects are specifically analyzed.
+
+---
+
+
+
+
+## Proposed Regression Models
+
+### Model 1: Simple Linear Regression
+
+Dependent Variable: monthly_sales
+
+Independent Variable: marketing_spend
+
+Purpose:
+* Evaluate the direct relationship between marketing investment and sales performance.
+
+---
+
+### Model 2: Multiple Linear Regression
+
+Dependent Variable: monthly_sales
+
+Independent Variables:
+* marketing_spend
+* footfall
+* avg_discount_pct
+* staff_count
+* inventory_availability_pct
+* competitor_distance_km
+* holiday_flag
+* customer_rating
+* region (dummy variables)
+* store_type (dummy variables)
+
+Purpose:
+* Identify the strongest drivers of monthly sales while controlling for other business factors.
+
+---
+
+## Business Objective
+The regression analysis aims to answer the following business questions:
+
+1. Does increasing marketing spend significantly improve sales?
+2. Does higher inventory availability lead to better store performance?
+3. Are discounts positively associated with sales growth?
+4. Does staffing level influence revenue generation?
+5. Which regions perform best?
+6. Which store formats generate higher sales?
+7. What factors should leadership prioritize to maximize sales growth?
+
+The results of the regression models will be used to support business decisions regarding marketing investment, inventory planning, staffing allocation, pricing strategy, and regional expansion.
+
+
+
+
+
